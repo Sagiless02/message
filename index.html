@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Security Warning — Don't Click Unknown Links</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f172a; /* slate-900 */
+      --bg2:#071021; /* deep blue */
+      --card:#0b1220cc;
+      --accent:#ff6b6b;
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{
+      background: radial-gradient(ellipse at 10% 20%, rgba(255,107,107,0.06) 0%, transparent 20%),
+                  radial-gradient(ellipse at 90% 80%, rgba(99,102,241,0.05) 0%, transparent 18%),
+                  linear-gradient(120deg,var(--bg1),var(--bg2));
+      display:flex;align-items:center;justify-content:center;color:#e6eef8;
+      overflow:hidden;padding:2rem;
+    }
+
+    /* animated floating orbs */
+    .orb{
+      position:absolute;border-radius:50%;filter:blur(40px);opacity:0.35;mix-blend-mode:screen;
+      animation:float 12s ease-in-out infinite;
+    }
+    .orb.o1{width:380px;height:380px;left:-8%;top:-10%;background:linear-gradient(135deg,#ff7b7b,#ffb86b);animation-duration:18s}
+    .orb.o2{width:260px;height:260px;right:-6%;bottom:-8%;background:linear-gradient(135deg,#5eead4,#60a5fa);animation-duration:16s}
+    .orb.o3{width:180px;height:180px;left:50%;top:-6%;transform:translateX(-40%);background:linear-gradient(135deg,#a78bfa,#f472b6);animation-duration:22s}
+    @keyframes float{
+      0%{transform:translateY(0) scale(1)}
+      50%{transform:translateY(-30px) scale(1.03)}
+      100%{transform:translateY(0) scale(1)}
+    }
+
+    /* warning card */
+    .card{
+      position:relative;z-index:2;max-width:900px;width:100%;padding:2.2rem;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));backdrop-filter: blur(6px);box-shadow:0 10px 30px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.04);
+      display:grid;grid-template-columns: 1fr 320px;gap:1.5rem;align-items:center
+    }
+
+    .left{
+      padding:0 1rem;
+    }
+    h1{margin:0;font-size:1.6rem;letter-spacing: -0.02em}
+    p.lead{margin:0.75rem 0 1.25rem;color:#cfe9ff;opacity:0.95}
+    .sentences{background:var(--glass);padding:1rem;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    .sentences p{margin:0;padding:0.35rem 0;font-weight:600}
+    .english{font-size:1rem}
+    .malay{font-size:0.98rem;opacity:0.95}
+
+    .right{
+      padding:1rem;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));text-align:center;border:1px solid rgba(255,255,255,0.03)
+    }
+    .icon{
+      width:86px;height:86px;border-radius:20px;margin:0 auto;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#111827,#0b1220);box-shadow:0 8px 30px rgba(2,6,23,0.6);
+    }
+    .badge{display:inline-block;margin-top:0.9rem;padding:0.3rem 0.65rem;border-radius:999px;font-weight:700;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.02)}
+    .tip{margin-top:1rem;font-size:0.9rem;line-height:1.3;color:#bcd9ff}
+
+    footer{position:fixed;left:1rem;bottom:1rem;font-size:0.85rem;color:rgba(230,238,248,0.6)}
+
+    @media (max-width:800px){
+      .card{grid-template-columns:1fr;}
+      .right{order:-1}
+    }
+  </style>
+</head>
+<body>
+  <div class="orb o1" aria-hidden="true"></div>
+  <div class="orb o2" aria-hidden="true"></div>
+  <div class="orb o3" aria-hidden="true"></div>
+
+  <main class="card" role="main" aria-labelledby="warn-title">
+    <div class="left">
+      <h1 id="warn-title">Security reminder — stay safe online</h1>
+      <p class="lead">Simple habits protect your data. Avoid unknown links and verify sources before clicking.</p>
+
+      <div class="sentences" role="note" aria-live="polite">
+        <p class="english">Do not click on unknown links as they may lead to data theft or hacking.</p>
+        <p class="malay">Jangan klik pautan yang tidak dikenali kerana ia boleh mengakibatkan kecurian atau penggodaman data.</p>
+      </div>
+
+    </div>
+    <aside class="right" aria-label="Quick tip">
+      <div class="icon" aria-hidden="true">
+        <!-- simple lock svg -->
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="3" y="10" width="18" height="11" rx="2" stroke="white" stroke-opacity="0.9" stroke-width="1.2"/>
+          <path d="M7 10V7a5 5 0 0 1 10 0v3" stroke="white" stroke-opacity="0.9" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="15.5" r="1.2" fill="white" fill-opacity="0.95"/>
+        </svg>
+      </div>
+      <div class="badge">Warning</div>
+      <div class="tip">Tip: If a link was sent unexpectedly, verify with the sender through a different channel or hover over the link to check the URL before you click.</div>
+    </aside>
+  </main>
+
+  <footer>Security reminders • Be aware of cybercrime</footer>
+</body>
+</html>
